@@ -122,11 +122,15 @@ main{max-width:1400px; margin:0 auto; padding:18px 20px 96px}
 .c-kv b{font-weight:600; font-variant-numeric:tabular-nums}
 .c-res{font-size:20px; font-weight:600; letter-spacing:-.01em; color:var(--ink); line-height:1.15}
 .c-res small{font-size:11px; font-weight:400; color:var(--ink-3); margin-left:3px}
+.c-res .tag{font-size:10px; font-weight:600; letter-spacing:0; vertical-align:3px; margin-left:4px}
 .c-tags{display:flex; gap:4px; flex-wrap:wrap}
 .tag{font-size:10.5px; padding:1.5px 6px; border-radius:4px; background:var(--teal-bg); color:var(--teal)}
 .tag.g{background:var(--blue-bg); color:var(--blue)}
 .tag.a{background:var(--amber-bg); color:var(--amber)}
 .tag.c{background:var(--clay-bg); color:var(--clay)}
+.tag.ok{background:#e6f5ec; color:#1c7a46}
+.tag.pay{background:#fff0e8; color:#b4552a}
+.tag.gray{background:#eff0f3; color:#5b5f6a}
 .c-foot{display:flex; gap:6px; align-items:center; border-top:1px solid var(--line-2); padding-top:8px; margin-top:auto}
 .c-foot .st{font-size:11px; color:var(--ink-3); margin-right:auto}
 .mini{border:1px solid var(--line); background:#fff; border-radius:7px; padding:3px 8px; font-size:11.5px; color:var(--ink-2)}
@@ -475,17 +479,17 @@ var LINKS = [
   [/^Sentinel-3/, "https://sentinel.esa.int/web/sentinel/missions/sentinel-3", "ESA 官方"],
   [/^Sentinel-5P/, "https://sentinel.esa.int/web/sentinel/missions/sentinel-5p", "ESA 官方"],
   [/^Sentinel-6/, "https://www.esa.int/Applications/Observing_the_Earth", "ESA 官方"],
-  [/^(Terra|Aqua)\b|MODIS/i, "https://modis.gsfc.nasa.gov/", "NASA MODIS 官方"],
-  [/VIIRS|JPSS|NOAA-2|Suomi/i, "https://www.jpss.noaa.gov/", "NOAA JPSS 官方"],
+  [/^(Terra|Aqua)\b|MODIS/i, "https://www.earthdata.nasa.gov/data/instruments/modis", "NASA MODIS 官方"],
+  [/VIIRS|JPSS|NOAA-2|Suomi/i, "https://jpss.noaa.gov/", "NOAA JPSS 官方"],
   [/^GOES/, "https://www.goes.noaa.gov/", "NOAA GOES 官方"],
-  [/Himawari/, "https://www.jma.go.jp/himawari/", "JMA 官方"],
+  [/Himawari/, "https://www.jma.go.jp/jma/jma-eng/satellite/index.html", "JMA 官方"],
   [/^(风云|FY-)/, "http://www.nsmc.org.cn/", "国家卫星气象中心"],
-  [/^(高分|GF-)/, "http://www.cresda.com/", "中国资源卫星应用中心"],
-  [/^(资源|ZY-|CBERS)/, "http://www.cresda.com/", "中国资源卫星应用中心"],
-  [/^(海洋|HY-)/, "https://www.nsoas.org.cn/", "国家卫星海洋应用中心"],
-  [/^(环境减灾|HJ-)/, "http://www.cresda.com/", "中国资源卫星应用中心"],
+  [/^(高分|GF-)/, "https://www.cresda.cn/", "中国资源卫星应用中心"],
+  [/^(资源|ZY-|CBERS)/, "https://www.cresda.cn/", "中国资源卫星应用中心"],
+  [/^(海洋|HY-)/, "http://www.nsoas.org.cn/", "国家卫星海洋应用中心"],
+  [/^(环境减灾|HJ-)/, "https://www.cresda.cn/", "中国资源卫星应用中心"],
   [/ALOS/, "https://www.eorc.jaxa.jp/ALOS/en/index.htm", "JAXA 官方"],
-  [/WorldView|GeoEye|QuickBird/i, "https://www.maxar.com/", "Maxar 官方"],
+  [/WorldView|GeoEye|QuickBird/i, "https://maxar.com/", "Maxar 官方"],
   [/^(SPOT|Pléiades)/, "https://www.airbus.com/en/products-services/space", "Airbus 官方"],
   [/Planet|SkySat|Dove/i, "https://www.planet.com/", "Planet 官方"],
   [/COSMO/i, "https://www.asi.it/en/", "ASI 官方"],
@@ -494,7 +498,7 @@ var LINKS = [
   [/KOMPSAT|GK-/i, "https://www.kari.re.kr/eng/", "KARI 官方"],
   [/^(GOCI|COMS)/, "https://kosc.kiost.ac.kr/", "KOSC 官方"],
   [/吉林/, "https://www.jl1.cn/", "长光卫星 官方"],
-  [/珠海/, "http://www.myorbit.cn/", "珠海欧比特 官方"],
+  [/珠海/, "https://www.myorbita.net/", "珠海航宇微（欧比特）官方"],
   [/GRACE/, "https://grace.jpl.nasa.gov/", "NASA GRACE 官方"],
   [/GEDI|ICESat/i, "https://gedi.umd.edu/", "GEDI（马里兰大学）"],
   [/SMAP|SMOS/i, "https://smap.jpl.nasa.gov/", "NASA SMAP 官方"],
@@ -785,6 +789,13 @@ function thumbHTML(r, big){
   if(r.img) return '<img class="c-thumb'+(big?" big":"")+'" src="'+r.img+'" alt="'+esc(r.sat)+' 任务示意图" loading="lazy">';
   return '<span class="c-thumb ph'+(big?" big":"")+'" title="暂无公开示意图">'+esc(initials(r.sat))+'</span>';
 }
+function freeChip(r){
+  var p = r.policyClass || "";
+  if(p==="免费") return '<span class="tag ok" title="开放获取：可直接下载/申请后免费使用">免费</span>';
+  if(p==="商业") return '<span class="tag pay" title="商业数据：需付费购买或通过代理商授权">收费</span>';
+  if(p==="受限") return '<span class="tag gray" title="受限：仅部分数据开放或需审批">受限</span>';
+  return '<span class="tag gray" title="总表未标注数据政策">未标注</span>';
+}
 function card(r){
   var tags = r.apps.slice(0,3).map(function(a,i){ return '<span class="tag '+tagCls(i)+'">'+esc(a)+'</span>'; }).join("");
   var sel = S.sel.indexOf(r.id)>=0;
@@ -796,7 +807,7 @@ function card(r){
     '<button class="c-flag'+(fav?" on":"")+'" data-fav="'+r.id+'" title="收藏">'+(fav?"★":"☆")+'</button>'+
     '<div class="c-main">'+thumbHTML(r,false)+
       '<div class="c-hcol"><div class="c-top"><span class="c-sat">'+esc(r.sat)+'</span><span class="c-sensor">'+esc(r.sensor)+'</span></div>'+
-      '<div class="c-res">'+esc(resTxt(r))+'</div></div></div>'+
+      '<div class="c-res">'+esc(resTxt(r))+' '+freeChip(r)+'</div></div></div>'+
     '<div class="c-kv">'+
       '<span>重访</span><b>'+esc(revTxt(r))+'</b>'+
       '<span>轨道</span><b>'+esc(r.orbit) + (r.alt && r.alt!=="—"?' · '+esc(r.alt)+' km':'')+'</b>'+
